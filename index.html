@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code &amp; Data Academy | Learn • Build • Grow</title>
+  <meta
+    name="description"
+    content="Code & Data Academy, Fatehpur Shekhawati, Sikar — Practical, beginner-friendly courses in Web Development, Python, Machine Learning, Data Analytics, Digital Marketing, and AI & Learning."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="loading">
+
+  <!-- ==================== 5-PIECE LOGO CONSTRUCTION PRELOADER ==================== -->
+  <div id="preloader" class="preloader" aria-label="Loading Code & Data Academy">
+    <div class="preloader-grid"></div>
+    <div class="preloader-glow"></div>
+
+    <div class="preloader-content">
+      <div class="logo-stage">
+        <svg class="logo-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Code and Data Academy Logo">
+          <defs>
+            <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00E5FF" />
+              <stop offset="100%" stop-color="#0088FF" />
+            </linearGradient>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00F0FF" />
+              <stop offset="50%" stop-color="#00A3FF" />
+              <stop offset="100%" stop-color="#0044CC" />
+            </linearGradient>
+            <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Dark Circular Backdrop -->
+          <circle class="logo-core-bg" cx="150" cy="150" r="118" fill="#03132E" />
+
+          <!-- Outer Tech HUD Rings -->
+          <circle
+            class="tech-ring ring-outer"
+            cx="150" cy="150" r="138"
+            fill="none"
+            stroke="url(#ringGrad)"
+            stroke-width="5"
+            stroke-linecap="round"
+            filter="url(#neonGlow)"
+          />
+          <circle
+            class="tech-ring ring-mid"
+            cx="150" cy="150" r="126"
+            fill="none"
+            stroke="#00C8FF"
+            stroke-width="3"
+            stroke-dasharray="58 22 24 18 85 26"
+            stroke-linecap="round"
+          />
+          <circle
+            class="tech-ring ring-inner"
+            cx="150" cy="150" r="114"
+            fill="none"
+            stroke="#0A6CFF"
+            stroke-width="2.5"
+            stroke-dasharray="32 16 70 20 18 14"
+          />
+
+          <!-- Construction Pulse Flash Ring -->
+          <circle class="lock-pulse" cx="150" cy="150" r="95" fill="none" stroke="#00F0FF" stroke-width="4" />
+
+          <!-- ===== 5 CONSTRUCTION PIECES ===== -->
+          <!-- Piece 1: Left White 'C' Shell -->
+          <g class="piece piece-1">
+            <path
+              d="M 154 96
+                 L 116 96
+                 C 85 96, 62 120, 62 150
+                 C 62 180, 85 204, 116 204
+                 L 154 204
+                 L 138 182
+                 L 116 182
+                 C 98 182, 85 168, 85 150
+                 C 85 132, 98 118, 116 118
+                 L 138 118 Z"
+              fill="#FFFFFF"
+            />
+          </g>
+
+          <!-- Piece 2: Right Cyan 'D' Shell -->
+          <g class="piece piece-2">
+            <path
+              d="M 164 96
+                 L 184 96
+                 C 215 96, 238 120, 238 150
+                 C 238 180, 215 204, 184 204
+                 L 164 204
+                 L 148 182
+                 L 184 182
+                 C 202 182, 215 168, 215 150
+                 C 215 132, 202 118, 184 118
+                 L 148 118 Z"
+              fill="url(#cyanGrad)"
+            />
+          </g>
+
+          <!-- Piece 3: Left Angle Bracket '<' -->
+          <g class="piece piece-3">
+            <path
+              d="M 134 134 L 111 150 L 134 166"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </g>
+
+          <!-- Piece 4: Center Slash '/' -->
+          <g class="piece piece-4">
+            <path
+              d="M 157 129 L 143 171"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Piece 5: Right Angle Bracket '>' -->
+          <g class="piece piece-5">
+            <path
+              d="M 166 134 L 189 150 L 166 166"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Brand & Slogan Fade-In after Logo Construction -->
+      <div class="preloader-brand">
+        <div class="preloader-title">
+          CODE <span>&amp;</span> DATA ACADEMY
+        </div>
+        <div class="preloader-slogan">
+          <span>Learn</span>
+          <i class="dot"></i>
+          <span>Build</span>
+          <i class="dot"></i>
+          <span>Grow</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <svg class="nav-logo-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="150" cy="150" r="138" fill="#03132E" stroke="#00C8FF" stroke-width="10" />
+          <circle cx="150" cy="150" r="120" fill="none" stroke="#0077FF" stroke-width="5" stroke-dasharray="60 22" />
+          <path d="M154 96 L116 96 C85 96 62 120 62 150 C62 180 85 204 116 204 L154 204 L138 182 L116 182 C98 182 85 168 85 150 C85 132 98 118 116 118 L138 118 Z" fill="#FFFFFF" />
+          <path d="M164 96 L184 96 C215 96 238 120 238 150 C238 180 215 204 184 204 L164 204 L148 182 L184 182 C202 182 215 168 215 150 C215 132 202 118 184 118 L148 118 Z" fill="#00B4FF" />
+          <path d="M134 134 L111 150 L134 166" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M157 129 L143 171" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
+          <path d="M166 134 L189 150 L166 166" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-text">
+          <strong>Code <span>&amp;</span> Data</strong>
+          <small>ACADEMY</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#approach">Approach</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="btn-replay" id="replayIntroBtn" title="Replay Logo Construction Intro">
+          &#x21BB; Replay Intro
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm">Free Demo</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="pill-badge">
+          <span class="pulse-dot"></span>
+          New Batches Open &bull; Online + Offline Classes
+        </div>
+
+        <h1>
+          Master Coding, Data &amp; AI by Building
+          <span class="text-gradient">Real Projects.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Practical, beginner-friendly coaching in Fatehpur Shekhawati designed for school students, college learners, and future tech professionals. Zero prior coding experience required.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary">Explore 6 Courses &rarr;</a>
+          <a href="#contact" class="btn btn-outline">Book Free Demo Class</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <strong>6</strong>
+            <span>Career Courses</span>
+          </div>
+          <div class="highlight-item">
+            <strong>18+</strong>
+            <span>Real Projects</span>
+          </div>
+          <div class="highlight-item">
+            <strong>Sat Special</strong>
+            <span>Personality Dev</span>
+          </div>
+          <div class="highlight-item">
+            <strong>100%</strong>
+            <span>Beginner Friendly</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Code Terminal Visual -->
+      <div class="hero-visual reveal">
+        <div class="code-card">
+          <div class="code-card-header">
+            <div class="window-dots">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </div>
+            <span class="file-name">&lt;student_guide edition="Complete Curriculum" /&gt;</span>
+          </div>
+
+          <div class="code-card-body">
+            <pre><code><span class="c-muted">// Code &amp; Data Academy Roadmap</span>
+<span class="c-keyword">const</span> <span class="c-var">academy</span> = {
+  <span class="c-prop">name</span>: <span class="c-str">"Code &amp; Data Academy"</span>,
+  <span class="c-prop">motto</span>: [<span class="c-str">"Learn"</span>, <span class="c-str">"Build"</span>, <span class="c-str">"Grow"</span>],
+  <span class="c-prop">mode</span>: <span class="c-str">"Online + Offline Batches"</span>,
+  <span class="c-prop">tracks</span>: [
+    <span class="c-str">"Web Development"</span>,
+    <span class="c-str">"Python Programming"</span>,
+    <span class="c-str">"Machine Learning"</span>,
+    <span class="c-str">"Data Analytics"</span>,
+    <span class="c-str">"Digital Marketing"</span>,
+    <span class="c-str">"AI &amp; Learning"</span>
+  ],
+  <span class="c-prop">certificateIncluded</span>: <span class="c-bool">true</span>,
+  <span class="c-prop">saturdaySpecial</span>: <span class="c-str">"Personality Development"</span>
+};
+
+<span class="c-fn">launchCareer</span>(<span class="c-var">academy</span>); <span class="cursor-blink">|</span></code></pre>
+          </div>
+
+          <div class="code-card-footer">
+            <span>&#10003; Hands-On Labs</span>
+            <span>&#10003; Morning &amp; Evening Batches</span>
+            <span>&#10003; Free Demo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COURSES SECTION ==================== -->
+  <section class="section" id="courses">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">&lt;courses count="06" /&gt;</span>
+        <h2>Complete Course Catalogue</h2>
+        <p>
+          Har course ko zero se practical projects tak step-by-step design kiya gaya hai. Kisi bhi course par click karke pura syllabus, tools aur projects dekhein.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-bar reveal" id="courseFilters">
+        <button class="filter-btn active" data-filter="all">All Courses (6)</button>
+        <button class="filter-btn" data-filter="coding">Coding &amp; Web</button>
+        <button class="filter-btn" data-filter="data">Data &amp; AI</button>
+        <button class="filter-btn" data-filter="marketing">Marketing</button>
+      </div>
+
+      <!-- Course Cards Grid (Populated via script.js) -->
+      <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== APPROACH SECTION ==================== -->
+  <section class="section section-alt" id="approach">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">A MESSAGE FOR EVERY NEW LEARNER</span>
+        <h2>Your First Step Matters Most</h2>
+        <p>
+          Every confident developer, data analyst, and digital creator started curious and ready to try something new. At Code &amp; Data Academy, you never need prior coding experience—just curiosity and consistency.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card reveal">
+          <div class="pillar-num">01</div>
+          <h3>Learn Clearly</h3>
+          <p>
+            Simple, beginner-friendly explanations with personal doubt support in every class—no intimidating jargon, just rock-solid clarity.
+          </p>
+          <span class="pillar-badge">Zero-to-Hero Guidance</span>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div class="pillar-num">02</div>
+          <h3>Build Practically</h3>
+          <p>
+            Hands-on labs, real datasets, live websites, dashboards, and practical assignments—not just boring textbook theory.
+          </p>
+          <span class="pillar-badge">18+ Portfolio Projects</span>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div class="pillar-num">03</div>
+          <h3>Grow Confidently</h3>
+          <p>
+            Showcaseable portfolio projects, course completion certificates, and every Saturday personality development sessions.
+          </p>
+          <span class="pillar-badge">Career &amp; Confidence Ready</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHY TRUST US & SATURDAY SPECIAL ==================== -->
+  <section class="section" id="why-us">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">START YOUR LEARNING JOURNEY TODAY</span>
+        <h2>Why Students &amp; Parents Trust Us</h2>
+        <p>
+          Whether you are a school student building a strong foundation or a college learner preparing for tech careers, we teach with patience, clarity, and practical work.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">&#9200;</div>
+          <h3>Flexible Batch Timings</h3>
+          <p>School-friendly and college-friendly morning and evening batches so your regular studies never clash.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">&#8377;</div>
+          <h3>Flexible Fee Options</h3>
+          <p>Affordable, convenient student plans designed to make quality tech education accessible for everyone.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">&#128187;</div>
+          <h3>Online + Offline Classes</h3>
+          <p>Attend comfortably in person at our Fatehpur Shekhawati center or join interactive live sessions from home.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">&#127891;</div>
+          <h3>Projects &amp; Certificate</h3>
+          <p>Every course includes hands-on practical assignments, real portfolio work, and a verified completion certificate.</p>
+        </div>
+      </div>
+
+      <!-- Every Saturday Special Banner -->
+      <div class="saturday-banner reveal">
+        <div class="saturday-left">
+          <span class="saturday-tag">&#9733; EVERY SATURDAY SPECIAL</span>
+          <h3>Personality Development Session Included</h3>
+          <p>
+            Technical skills ke saath communication, confidence, stage speaking, aur interview readiness—har Saturday special interactive session sabhi students ke liye included hai.
+          </p>
+        </div>
+        <div class="saturday-right">
+          <a href="#contact" class="btn btn-primary">Book Free Demo &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & BOOK FREE DEMO ==================== -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Center Details -->
+        <div class="contact-info reveal">
+          <span class="section-tag">NEW BATCHES &bull; ADMISSIONS OPEN</span>
+          <h2>Book Your Free Demo Class</h2>
+          <p class="contact-desc">
+            Visit our center or message us on WhatsApp to discuss the best course roadmap for school, college, freelancing, or job readiness.
+          </p>
+
+          <div class="info-list">
+            <div class="info-card">
+              <div class="info-icon">&#128205;</div>
+              <div>
+                <h4>Academy Address</h4>
+                <p>Code &amp; Data Academy, Bhagwan Plaza, 1st Floor, Near Axis Bank, Fatehpur Shekhawati, Sikar - Raj.</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">&#128222;</div>
+              <div>
+                <h4>Call / WhatsApp</h4>
+                <p><a href="tel:+919571174871">+91 9571174871</a></p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">&#128197;</div>
+              <div>
+                <h4>Batch Modes &amp; Timings</h4>
+                <p>Online + Offline Batches &bull; Morning &amp; Evening Timings</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-quick-btns">
+            <a
+              href="https://wa.me/919571174871?text=Hello%20Code%20%26%20Data%20Academy%2C%20I%20would%20like%20to%20book%20a%20Free%20Demo%20Class."
+              target="_blank"
+              rel="noopener"
+              class="btn btn-whatsapp"
+            >
+              Chat on WhatsApp
+            </a>
+            <a href="tel:+919571174871" class="btn btn-outline">Call Now</a>
+          </div>
+        </div>
+
+        <!-- Demo Booking Form -->
+        <div class="contact-form-wrap reveal">
+          <h3>Reserve Your Free Demo Seat</h3>
+          <p class="form-sub">Form submit karte hi aapki details directly academy WhatsApp par ready ho jayengi.</p>
+
+          <form id="demoForm" class="demo-form">
+            <div class="form-group">
+              <label for="studentName">Student Name *</label>
+              <input type="text" id="studentName" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="studentPhone">Phone / WhatsApp Number *</label>
+              <input type="tel" id="studentPhone" placeholder="e.g. 9876543210" required />
+            </div>
+
+            <div class="form-group">
+              <label for="courseSelect">Select Course *</label>
+              <select id="courseSelect" required>
+                <option value="">-- Choose a Course --</option>
+                <option value="Web Development">01. Web Development (Frontend, PHP &amp; Launch)</option>
+                <option value="Python Programming">02. Python Programming (Logic, OOP &amp; Automation)</option>
+                <option value="Machine Learning">03. Machine Learning (Algorithms &amp; Deployment)</option>
+                <option value="Data Analytics">04. Data Analytics (Excel, SQL, Python &amp; Power BI)</option>
+                <option value="Digital Marketing">05. Digital Marketing (SEO, Social &amp; Paid Ads)</option>
+                <option value="AI & Learning">06. AI &amp; Learning (Prompts, Tools &amp; Workflows)</option>
+                <option value="Need Guidance / Not Sure">Not Sure — Need Career Counseling</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="batchMode">Preferred Mode</label>
+                <select id="batchMode">
+                  <option value="Offline (Center)">Offline (Fatehpur Center)</option>
+                  <option value="Online (Live)">Online (Live Interactive)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="batchTiming">Preferred Timing</label>
+                <select id="batchTiming">
+                  <option value="Morning Batch">Morning Batch</option>
+                  <option value="Evening Batch">Evening Batch</option>
+                  <option value="Flexible">Any / Flexible</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Book Free Demo via WhatsApp &rarr;
+            </button>
+            <p class="form-feedback" id="formFeedback"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-text">
+          <strong>Code <span>&amp;</span> Data Academy</strong>
+          <small>LEARN &bull; BUILD &bull; GROW</small>
+        </div>
+        <p>
+          Bhagwan Plaza, 1st Floor, Near Axis Bank, Fatehpur Shekhawati, Sikar - Rajasthan.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Courses</h4>
+        <a href="#courses" data-open-course="web-dev">Web Development</a>
+        <a href="#courses" data-open-course="python">Python Programming</a>
+        <a href="#courses" data-open-course="ml">Machine Learning</a>
+        <a href="#courses" data-open-course="data-analytics">Data Analytics</a>
+        <a href="#courses" data-open-course="digital-marketing">Digital Marketing</a>
+        <a href="#courses" data-open-course="ai-learning">AI &amp; Learning</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#why-us">Why Trust Us</a>
+        <a href="#contact">Book Free Demo</a>
+        <button type="button" class="footer-replay-link" id="footerReplayBtn">Replay Logo Intro</button>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Code &amp; Data Academy. All Rights Reserved.</p>
+      <p>Call / WhatsApp: <a href="tel:+919571174871">+91 9571174871</a></p>
+    </div>
+  </footer>
+
+  <!-- ==================== COURSE SYLLABUS MODAL ==================== -->
+  <div class="modal-overlay" id="courseModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a
+    href="https://wa.me/919571174871?text=Hello%20Code%20%26%20Data%20Academy%2C%20I%20want%20information%20about%20courses%20and%20demo%20classes."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat on WhatsApp"
+    title="WhatsApp Code & Data Academy"
+  >
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
