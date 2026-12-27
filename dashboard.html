@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Dashboard | Code &amp; Data Academy</title>
+  <title>Teacher &amp; Admin Dashboard | Code &amp; Data Academy</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,13 +16,12 @@
       <a href="index.html" class="brand">
         <div class="brand-text">
           <strong>Code <span>&amp;</span> Data</strong>
-          <small>PORTAL</small>
+          <small>TEACHER PORTAL</small>
         </div>
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="index.html">Website</a>
-        <a href="placement.html">Placement Form</a>
-        <a href="privacy-policy.html#data-rights">Data Rights</a>
+        <a href="verify.html">Student ID Check</a>
         <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
@@ -34,31 +33,20 @@
   <section class="page-hero">
     <div class="container">
       <span class="section-tag" id="dashRoleTag">LOADING SESSION...</span>
-      <h1 id="dashWelcome">Welcome to Portal</h1>
+      <h1 id="dashWelcome">Teacher &amp; Admin Dashboard</h1>
       <p id="dashSub">Verifying your authenticated account...</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <!-- STUDENT VIEW -->
-      <div id="studentPanel" class="hidden">
-        <div class="card-panel">
-          <h2>Digital Student ID Card</h2>
-          <p><strong>Student ID:</strong> <code id="sIdCode" style="color:var(--cyan-bright);font-size:1.05rem;"></code></p>
-          <p><strong>Name:</strong> <span id="sName"></span></p>
-          <p><strong>Course:</strong> <span id="sCourse"></span></p>
-          <p><strong>Batch Timing:</strong> <span id="sBatch"></span></p>
-          <p><strong>Enrollment Status:</strong> <span id="sStatus" class="badge-status badge-green"></span></p>
-          <p><strong>Attendance:</strong> <span id="sAttendance"></span>%</p>
-          <p><strong>Fees Status:</strong> <span id="sFees" class="badge-status badge-yellow"></span></p>
-          <p><strong>Certificate Issued:</strong> <span id="sCert"></span></p>
-        </div>
-      </div>
-
-      <!-- ADMIN VIEW -->
+      <!-- ADMIN / TEACHER VIEW -->
       <div id="adminPanel" class="hidden">
         <div class="features-grid" style="margin-bottom:28px;">
+          <div class="feature-card">
+            <h3>Active Students</h3>
+            <p id="statStudents" style="font-size:1.6rem;color:var(--cyan-bright);font-weight:800;">0</p>
+          </div>
           <div class="feature-card">
             <h3>Admissions</h3>
             <p id="statAdmissions" style="font-size:1.6rem;color:var(--cyan-bright);font-weight:800;">0</p>
@@ -68,17 +56,96 @@
             <p id="statDemos" style="font-size:1.6rem;color:var(--cyan-bright);font-weight:800;">0</p>
           </div>
           <div class="feature-card">
-            <h3>Placements</h3>
-            <p id="statPlacements" style="font-size:1.6rem;color:var(--cyan-bright);font-weight:800;">0</p>
-          </div>
-          <div class="feature-card">
             <h3>DPDP Requests</h3>
             <p id="statRequests" style="font-size:1.6rem;color:#fde047;font-weight:800;">0</p>
           </div>
         </div>
 
+        <!-- ADD / UPDATE STUDENT RECORD FORM (TEACHER ONLY) -->
+        <form id="teacherStudentForm" class="card-panel demo-form">
+          <h2>Add / Update Student Record (Google Sheet Sync)</h2>
+          <p style="margin-top:-6px;">Apni Google Sheet se Student ID yahan daalein. Same ID dubara daalne par us student ka record update ho jayega.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tsId">Student ID (From Your Google Sheet) *</label>
+              <input type="text" id="tsId" required placeholder="e.g. CDA-2026-001" />
+            </div>
+            <div class="form-group">
+              <label for="tsName">Student Full Name *</label>
+              <input type="text" id="tsName" required placeholder="e.g. Rahul Sharma" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tsCourse">Course *</label>
+              <select id="tsCourse" required>
+                <option value="">-- Select Course --</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Python Programming">Python Programming</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="Data Analytics">Data Analytics</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="AI & Learning">AI &amp; Learning</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tsBatch">Batch Timing *</label>
+              <select id="tsBatch" required>
+                <option value="Morning Batch">Morning Batch</option>
+                <option value="Evening Batch">Evening Batch</option>
+                <option value="Afternoon Batch">Afternoon Batch</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tsAttendance">Attendance (%) *</label>
+              <input type="number" id="tsAttendance" min="0" max="100" value="0" required />
+            </div>
+            <div class="form-group">
+              <label for="tsFees">Fees Status *</label>
+              <select id="tsFees" required>
+                <option value="pending">Pending</option>
+                <option value="partial">Partial Paid</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tsStatus">Enrollment Status *</label>
+              <select id="tsStatus" required>
+                <option value="enrolled">Enrolled (Active)</option>
+                <option value="completed">Completed</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tsRemarks">Teacher Note / Fee Due Note (Optional)</label>
+              <input type="text" id="tsRemarks" placeholder="e.g. Next installment due 10th Jan" />
+            </div>
+          </div>
+
+          <label class="consent-check">
+            <input type="checkbox" id="tsCert" />
+            <span>Course Completion Certificate Issued (Tick karne par Verify ID page par Verified dikhega)</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary" id="tsSaveBtn">Save / Update Student Record &rarr;</button>
+          <p class="form-feedback" id="tsFeedback"></p>
+        </form>
+
         <div class="card-panel">
-          <h2>Recent Admissions (Approve / Reject)</h2>
+          <h2>Saved Students (Click Edit to Update Fees / Attendance)</h2>
+          <div id="adminStudentsList"></div>
+        </div>
+
+        <div class="card-panel">
+          <h2>Recent Online Admission Applications</h2>
           <div id="adminAdmissionsList"></div>
         </div>
 
@@ -90,6 +157,14 @@
         <div class="card-panel">
           <h2>DPDP Data Rights &amp; Grievance Requests</h2>
           <div id="adminRequestsList"></div>
+        </div>
+      </div>
+
+      <!-- FALLBACK FOR NON-ADMIN -->
+      <div id="studentPanel" class="hidden">
+        <div class="card-panel">
+          <h2>Student Read-Only Portal</h2>
+          <p>Apna progress, attendance aur fees dekhne ke liye <a href="verify.html" style="color:var(--cyan-bright);">Verify Student ID</a> page use karein.</p>
         </div>
       </div>
     </div>

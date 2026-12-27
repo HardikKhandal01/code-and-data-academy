@@ -130,7 +130,7 @@ admissionForm?.addEventListener("submit", async (e) => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Admission submission failed.");
     feedback.style.color = "#4ade80";
-    feedback.textContent = `Admission submitted! Your Temporary Student ID is ${data.student_id_code}. Visit our center to complete onboarding.`;
+    feedback.textContent = "Admission application submitted! Your teacher will assign your official Student ID at the center.";
     admissionForm.reset();
     admMinorBox?.classList.add("hidden");
   } catch (err) {
@@ -192,7 +192,7 @@ placementForm?.addEventListener("submit", async (e) => {
   }
 });
 
-/* ==================== 3. PUBLIC STUDENT ID / CERTIFICATE VERIFY ==================== */
+/* ==================== 3. READ-ONLY STUDENT ID & PROGRESS CARD ==================== */
 const verifyForm = document.getElementById("verifyForm");
 verifyForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -212,21 +212,38 @@ verifyForm?.addEventListener("submit", async (e) => {
     document.getElementById("vId").textContent = data.student_id_code;
     document.getElementById("vName").textContent = data.full_name;
     document.getElementById("vCourse").textContent = data.course;
+    document.getElementById("vBatch").textContent = data.batch_timing;
+    document.getElementById("vAttendance").textContent = String(data.attendance_percent ?? 0);
+
+    const feesEl = document.getElementById("vFees");
+    feesEl.textContent = data.fees_status;
+    feesEl.className =
+      "badge-status " +
+      (data.fees_status === "paid" ? "badge-green" : data.fees_status === "partial" ? "badge-yellow" : "badge-red");
+
     document.getElementById("vStatus").textContent = data.status;
     document.getElementById("vCert").textContent = data.certificate_issued
-      ? `Yes (${data.certificate_date || "Verified"})`
+      ? `Issued (${data.certificate_date || "Verified"})`
       : "In Progress / Not Issued Yet";
+
+    const remarksRow = document.getElementById("vRemarksRow");
+    if (data.remarks) {
+      document.getElementById("vRemarks").textContent = data.remarks;
+      remarksRow.classList.remove("hidden");
+    } else {
+      remarksRow.classList.add("hidden");
+    }
 
     card.classList.remove("hidden");
     feedback.style.color = "#4ade80";
-    feedback.textContent = "Record verified successfully.";
+    feedback.textContent = "Verified student record loaded (Read-Only).";
   } catch (err) {
     feedback.style.color = "#f87171";
     feedback.textContent = err.message;
   }
 });
 
-/* ==================== 4. SECURE LOGIN ==================== */
+/* ==================== 4. TEACHER / ADMIN LOGIN ==================== */
 const loginForm = document.getElementById("loginForm");
 loginForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -255,20 +272,57 @@ loginForm?.addEventListener("submit", async (e) => {
   }
 });
 
-/* ==================== 5. ROLE-BASED DASHBOARD (STUDENT & ADMIN) ==================== */
+/* ==================== 5. TEACHER / ADMIN DASHBOARD ==================== */
 const studentPanel = document.getElementById("studentPanel");
 const adminPanel = document.getElementById("adminPanel");
+const teacherStudentForm = document.getElementById("teacherStudentForm");
 
-function createRowElement(text, actionBtn) {
+function createRowElement(text, actionEl) {
   const row = document.createElement("div");
   row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;";
   const span = document.createElement("span");
   span.style.fontSize = "0.9rem";
   span.textContent = text;
   row.appendChild(span);
-  if (actionBtn) row.appendChild(actionBtn);
+  if (actionEl) row.appendChild(actionEl);
   return row;
 }
+
+teacherStudentForm?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fb = document.getElementById("tsFeedback");
+  const btn = document.getElementById("tsSaveBtn");
+  btn.disabled = true;
+  fb.style.color = "#38bdf8";
+  fb.textContent = "Saving student record...";
+
+  try {
+    const res = await fetch("/api/admin/student-record", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        student_id_code: document.getElementById("tsId").value.trim().toUpperCase(),
+        full_name: document.getElementById("tsName").value.trim(),
+        course: document.getElementById("tsCourse").value,
+        batch_timing: document.getElementById("tsBatch").value,
+        attendance_percent: Number(document.getElementById("tsAttendance").value) || 0,
+        fees_status: document.getElementById("tsFees").value,
+        status: document.getElementById("tsStatus").value,
+        certificate_issued: document.getElementById("tsCert").checked,
+        remarks: document.getElementById("tsRemarks").value.trim() || null
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Save failed.");
+    fb.style.color = "#4ade80";
+    fb.textContent = `Saved! Student ${data.record.student_id_code} can now view their read-only card on Verify ID page.`;
+    setTimeout(() => window.location.reload(), 900);
+  } catch (err) {
+    fb.style.color = "#f87171";
+    fb.textContent = err.message;
+    btn.disabled = false;
+  }
+});
 
 async function initDashboard() {
   if (!studentPanel && !adminPanel) return;
@@ -282,19 +336,50 @@ async function initDashboard() {
     const { profile, adminData } = await res.json();
 
     document.getElementById("dashRoleTag").textContent =
-      profile.role === "admin" ? "ADMIN CONTROL PANEL" : "STUDENT PORTAL";
+      profile.role === "admin" ? "TEACHER / ADMIN CONTROL PANEL" : "STUDENT PORTAL";
     document.getElementById("dashWelcome").textContent = `Welcome, ${profile.full_name}`;
     document.getElementById("dashSub").textContent =
       profile.role === "admin"
-        ? "Manage admissions, demo leads, placements, and DPDP data requests."
-        : "Your verified Code & Data Academy student profile.";
+        ? "Manage student IDs, attendance, fees, certificates, admissions, and DPDP requests."
+        : "Use Verify Student ID page to view your read-only student card.";
 
     if (profile.role === "admin" && adminData) {
       adminPanel.classList.remove("hidden");
+      document.getElementById("statStudents").textContent = String(adminData.students.length);
       document.getElementById("statAdmissions").textContent = String(adminData.admissions.length);
       document.getElementById("statDemos").textContent = String(adminData.demos.length);
-      document.getElementById("statPlacements").textContent = String(adminData.placements.length);
       document.getElementById("statRequests").textContent = String(adminData.requests.length);
+
+      // Saved Students List with One-Click Edit
+      const stList = document.getElementById("adminStudentsList");
+      stList.textContent = "";
+      if (adminData.students.length === 0) {
+        stList.textContent = "No students added yet. Use the form above to add your first Student ID.";
+      }
+      adminData.students.forEach((s) => {
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-outline btn-sm";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => {
+          document.getElementById("tsId").value = s.student_id_code;
+          document.getElementById("tsName").value = s.full_name;
+          document.getElementById("tsCourse").value = s.course;
+          document.getElementById("tsBatch").value = s.batch_timing;
+          document.getElementById("tsAttendance").value = s.attendance_percent;
+          document.getElementById("tsFees").value = s.fees_status;
+          document.getElementById("tsStatus").value = s.status;
+          document.getElementById("tsCert").checked = Boolean(s.certificate_issued);
+          document.getElementById("tsRemarks").value = s.remarks || "";
+          teacherStudentForm.scrollIntoView({ behavior: "smooth" });
+        });
+        stList.appendChild(
+          createRowElement(
+            `${s.student_id_code} | ${s.full_name} | ${s.course} (${s.batch_timing}) | Att: ${s.attendance_percent}% | Fees: ${s.fees_status.toUpperCase()}`,
+            editBtn
+          )
+        );
+      });
 
       const admList = document.getElementById("adminAdmissionsList");
       admList.textContent = "";
@@ -304,7 +389,7 @@ async function initDashboard() {
           const approveBtn = document.createElement("button");
           approveBtn.type = "button";
           approveBtn.className = "btn btn-primary btn-sm";
-          approveBtn.textContent = "Approve";
+          approveBtn.textContent = "Mark Reviewed";
           approveBtn.addEventListener("click", async () => {
             approveBtn.disabled = true;
             await fetch("/api/admin/update-admission", {
@@ -320,7 +405,7 @@ async function initDashboard() {
         }
         admList.appendChild(
           createRowElement(
-            `${a.student_id_code} | ${a.full_name} | ${a.course} | ${a.phone} | Minor: ${a.is_minor ? "Yes" : "No"}`,
+            `${a.full_name} | ${a.course} | ${a.phone} | Minor: ${a.is_minor ? "Yes" : "No"}`,
             btnWrap
           )
         );
@@ -343,16 +428,6 @@ async function initDashboard() {
       });
     } else {
       studentPanel.classList.remove("hidden");
-      document.getElementById("sIdCode").textContent = profile.student_id_code || "Pending Approval";
-      document.getElementById("sName").textContent = profile.full_name;
-      document.getElementById("sCourse").textContent = profile.course || "Not Assigned";
-      document.getElementById("sBatch").textContent = profile.batch_timing || "TBA";
-      document.getElementById("sStatus").textContent = profile.status;
-      document.getElementById("sAttendance").textContent = String(profile.attendance_percent ?? 0);
-      document.getElementById("sFees").textContent = profile.fees_status;
-      document.getElementById("sCert").textContent = profile.certificate_issued
-        ? `Issued (${profile.certificate_date || "Verified"})`
-        : "Not Issued Yet";
     }
   } catch (_) {
     window.location.href = "login.html";

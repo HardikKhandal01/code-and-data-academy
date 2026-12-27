@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verify Student ID &amp; Certificate | Code &amp; Data Academy</title>
+  <title>Student ID &amp; Progress Portal | Code &amp; Data Academy</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
         <a href="admission.html">Admission</a>
         <a href="placement.html">Placement</a>
         <a href="verify.html">Verify ID</a>
-        <a href="login.html" class="nav-login-btn">Portal Login</a>
+        <a href="login.html" class="nav-login-btn">Teacher Login</a>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -34,9 +34,9 @@
 
   <section class="page-hero">
     <div class="container">
-      <span class="section-tag">PUBLIC VERIFICATION PORTAL</span>
-      <h1>Verify Student ID &amp; Certificate</h1>
-      <p>Recruiters ya parents Student ID (e.g., <code>CDA-2026-001</code>) daal kar enrollment aur institute completion certificate verify kar sakte hain. Privacy ke liye phone/address show nahi hota.</p>
+      <span class="section-tag">READ-ONLY STUDENT &amp; VERIFICATION PORTAL</span>
+      <h1>Check Student ID, Progress &amp; Certificate</h1>
+      <p>Teacher se mili apni Student ID (e.g., <code>CDA-2026-001</code>) daal kar apna batch, attendance, fee status aur certificate check karein. Ye page 100% read-only hai.</p>
     </div>
   </section>
 
@@ -47,17 +47,21 @@
           <label for="verifyInput">Enter Student ID *</label>
           <input type="text" id="verifyInput" required placeholder="e.g. CDA-2026-001" />
         </div>
-        <button type="submit" class="btn btn-primary btn-full" id="verifyBtn">Verify Record &rarr;</button>
+        <button type="submit" class="btn btn-primary btn-full" id="verifyBtn">View Student Record &rarr;</button>
         <p class="form-feedback" id="verifyFeedback"></p>
       </form>
 
       <div id="verifyResultCard" class="card-panel hidden">
-        <h2>Verified Academy Record</h2>
-        <p><strong>Student ID:</strong> <span id="vId"></span></p>
+        <h2>Code &amp; Data Academy — Verified Student Card</h2>
+        <p><strong>Student ID:</strong> <code id="vId" style="color:var(--cyan-bright);font-size:1.05rem;"></code></p>
         <p><strong>Student Name:</strong> <span id="vName"></span></p>
         <p><strong>Course:</strong> <span id="vCourse"></span></p>
-        <p><strong>Status:</strong> <span id="vStatus" class="badge-status badge-green"></span></p>
+        <p><strong>Batch Timing:</strong> <span id="vBatch"></span></p>
+        <p><strong>Attendance:</strong> <span id="vAttendance"></span>%</p>
+        <p><strong>Fees Status:</strong> <span id="vFees" class="badge-status badge-yellow"></span></p>
+        <p><strong>Enrollment Status:</strong> <span id="vStatus" class="badge-status badge-green"></span></p>
         <p><strong>Certificate Issued:</strong> <span id="vCert"></span></p>
+        <p id="vRemarksRow" class="hidden"><strong>Teacher Note:</strong> <span id="vRemarks"></span></p>
       </div>
     </div>
   </section>

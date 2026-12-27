@@ -10,7 +10,8 @@ export default async function handler(req, res) {
   }
 
   const supabase = getSupabaseAdmin();
-  const [admissions, demos, placements, requests] = await Promise.all([
+  const [students, admissions, demos, placements, requests] = await Promise.all([
+    supabase.from("student_records").select("*").order("updated_at", { ascending: false }).limit(100),
     supabase.from("admissions").select("id,student_id_code,full_name,course,phone,is_minor,status,created_at").order("created_at", { ascending: false }).limit(50),
     supabase.from("demo_leads").select("id,student_name,phone,course,batch_timing,created_at").order("created_at", { ascending: false }).limit(50),
     supabase.from("placement_registrations").select("id,student_id_code,full_name,course_completed,status").order("created_at", { ascending: false }).limit(50),
@@ -20,6 +21,7 @@ export default async function handler(req, res) {
   return res.status(200).json({
     profile: session.profile,
     adminData: {
+      students: students.data || [],
       admissions: admissions.data || [],
       demos: demos.data || [],
       placements: placements.data || [],
