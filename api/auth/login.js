@@ -12,8 +12,8 @@ export default async function handler(req, res) {
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error || !data?.session?.access_token) {
-    return res.status(401).json({ error: "Invalid email or password." });
-  }
+  return res.status(401).json({ error: error?.message || "Invalid email or password." });
+}
 
   setAuthCookie(res, data.session.access_token);
   return res.status(200).json({ ok: true });
