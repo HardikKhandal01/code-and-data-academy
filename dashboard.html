@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Dashboard | Code &amp; Data Academy</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-text">
+          <strong>Code <span>&amp;</span> Data</strong>
+          <small>PORTAL</small>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Website</a>
+        <a href="placement.html">Placement Form</a>
+        <a href="privacy-policy.html#data-rights">Data Rights</a>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-tag" id="dashRoleTag">LOADING SESSION...</span>
+      <h1 id="dashWelcome">Welcome to Portal</h1>
+      <p id="dashSub">Verifying your authenticated account...</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- STUDENT VIEW -->
+      <div id="studentPanel" class="hidden">
+        <div class="card-panel">
+          <h2>Digital Student ID Card</h2>
+          <p><strong>Student ID:</strong> <code id="sIdCode" style="color:var(--cyan-bright);font-size:1.05rem;"></code></p>
+          <p><strong>Name:</strong> <span id="sName"></span></p>
+          <p><strong>Course:</strong> <span id="sCourse"></span></p>
+          <p><strong>Batch Timing:</strong> <span id="sBatch"></span></p>
+          <p><strong>Enrollment Status:</strong> <span id="sStatus" class="badge-status badge-green"></span></p>
+          <p><strong>Attendance:</strong> <span id="sAttendance"></span>%</p>
+          <p><strong>Fees Status:</strong> <span id="sFees" class="badge-status badge-yellow"></span></p>
+          <p><strong>Certificate Issued:</strong> <span id="sCert"></span></p>
+        </div>
+      </div>
+
+      <!-- ADMIN VIEW -->
+      <div id="adminPanel" class="hidden">
+        <div class="features-grid" style="margin-bottom:28px;">
+          <div class="feature-card">
+            <h3>Admissions</h3>
+            <p id="statAdmissions" style="font-size:1.6rem;color:var(--cyan-bright);font-weight:800;">0</p>
+          </div>
+          <div class="feature-card">
+            <h3>Demo Leads</h3>
+            <p id="statDemos" style="font-size:1.6rem;color:var(--cyan-bright);font-weight:800;">0</p>
+          </div>
+          <div class="feature-card">
+            <h3>Placements</h3>
+            <p id="statPlacements" style="font-size:1.6rem;color:var(--cyan-bright);font-weight:800;">0</p>
+          </div>
+          <div class="feature-card">
+            <h3>DPDP Requests</h3>
+            <p id="statRequests" style="font-size:1.6rem;color:#fde047;font-weight:800;">0</p>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h2>Recent Admissions (Approve / Reject)</h2>
+          <div id="adminAdmissionsList"></div>
+        </div>
+
+        <div class="card-panel">
+          <h2>Recent Demo Class Leads</h2>
+          <div id="adminDemosList"></div>
+        </div>
+
+        <div class="card-panel">
+          <h2>DPDP Data Rights &amp; Grievance Requests</h2>
+          <div id="adminRequestsList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

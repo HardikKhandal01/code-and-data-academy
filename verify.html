@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Student ID &amp; Certificate | Code &amp; Data Academy</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-text">
+          <strong>Code <span>&amp;</span> Data</strong>
+          <small>ACADEMY</small>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="admission.html">Admission</a>
+        <a href="placement.html">Placement</a>
+        <a href="verify.html">Verify ID</a>
+        <a href="login.html" class="nav-login-btn">Portal Login</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-tag">PUBLIC VERIFICATION PORTAL</span>
+      <h1>Verify Student ID &amp; Certificate</h1>
+      <p>Recruiters ya parents Student ID (e.g., <code>CDA-2026-001</code>) daal kar enrollment aur institute completion certificate verify kar sakte hain. Privacy ke liye phone/address show nahi hota.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:680px;">
+      <form id="verifyForm" class="card-panel demo-form">
+        <div class="form-group">
+          <label for="verifyInput">Enter Student ID *</label>
+          <input type="text" id="verifyInput" required placeholder="e.g. CDA-2026-001" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="verifyBtn">Verify Record &rarr;</button>
+        <p class="form-feedback" id="verifyFeedback"></p>
+      </form>
+
+      <div id="verifyResultCard" class="card-panel hidden">
+        <h2>Verified Academy Record</h2>
+        <p><strong>Student ID:</strong> <span id="vId"></span></p>
+        <p><strong>Student Name:</strong> <span id="vName"></span></p>
+        <p><strong>Course:</strong> <span id="vCourse"></span></p>
+        <p><strong>Status:</strong> <span id="vStatus" class="badge-status badge-green"></span></p>
+        <p><strong>Certificate Issued:</strong> <span id="vCert"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Code &amp; Data Academy. All Rights Reserved.</p>
+      <p><a href="privacy-policy.html">Privacy Policy</a> &bull; <a href="terms.html">Terms &amp; Refund Policy</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy &amp; DPDP Data Rights | Code &amp; Data Academy</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-text">
+          <strong>Code <span>&amp;</span> Data</strong>
+          <small>ACADEMY</small>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="admission.html">Admission</a>
+        <a href="placement.html">Placement</a>
+        <a href="verify.html">Verify ID</a>
+        <a href="login.html" class="nav-login-btn">Portal Login</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-tag">DPDP ACT 2023 &amp; RULES 2025 COMPLIANT</span>
+      <h1>Privacy Policy &amp; Data Rights</h1>
+      <p>Effective Date: December 2026 &bull; Code &amp; Data Academy, Fatehpur Shekhawati, Sikar (Rajasthan)</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-panel">
+        <h2>1. What Personal Data We Collect</h2>
+        <p>Hum sirf wahi information collect karte hain jo admission, offline classroom training, certificate verification, aur placement assistance ke liye zaroori hai:</p>
+        <ul>
+          <li><strong>Demo &amp; Inquiry Data:</strong> Student Name, Phone/WhatsApp, Date of Birth, preferred course &amp; batch timing.</li>
+          <li><strong>Admission &amp; Profile Data:</strong> Full name, Parent/Guardian name, DOB, contact details, address, educational qualification, emergency contact, passport photo, aur learning goals.</li>
+          <li><strong>Placement Data (Optional):</strong> Student ID, skills, resume (PDF), GitHub/LinkedIn/Portfolio links — sirf jab aap alag se placement registration opt-in karein.</li>
+        </ul>
+
+        <h2>2. Why We Collect &amp; How We Use It</h2>
+        <ul>
+          <li>Unique internal Student ID (e.g., <code>CDA-2026-001</code>) generate karne, attendance aur fee records maintain karne ke liye.</li>
+          <li>Course completion certificate issue aur verify karne ke liye (verification page par sirf Name, Course aur Status dikhta hai — phone/address nahi).</li>
+          <li>Recruiters/companies ke saath resume share karne ke liye — <strong>sirf aapke alag explicit consent ke baad</strong>.</li>
+        </ul>
+
+        <h2>3. Children's Data Protection (Students Under 18 Years)</h2>
+        <p>Digital Personal Data Protection (DPDP) Act 2023 ke anusaar, 18 saal se kam umr ke kisi bhi student ka personal data bina <strong>Verifiable Parental / Guardian Consent</strong> ke process nahi kiya jata. Hum minors par koi behavioral tracking ya targeted advertising nahi chalate.</p>
+
+        <h2>4. Data Security &amp; Retention</h2>
+        <p>Aapka data encrypted database (Row-Level Security) aur private non-public storage mein store hota hai. Passwords sirf secure cryptographic hashing ke saath store hote hain. Course complete hone ya purpose pura hone ke baad (ya aapke deletion request par) unnecessary personal data delete kar diya jata hai.</p>
+
+        <h2>5. Grievance Officer Contact</h2>
+        <p>Privacy, data correction, ya deletion se judi kisi bhi shikayat ke liye sampark karein:</p>
+        <ul>
+          <li><strong>Grievance Officer:</strong> [Grievance Officer Name], Director &amp; Grievance Officer</li>
+          <li><strong>Email:</strong> [official-email@example.com]</li>
+          <li><strong>Phone:</strong> +91 9571174871</li>
+          <li><strong>Address:</strong> Code &amp; Data Academy, Bhagwan Plaza, 1st Floor, Near Axis Bank, Fatehpur Shekhawati, Sikar, Rajasthan</li>
+        </ul>
+      </div>
+
+      <div class="card-panel" id="data-rights">
+        <h2>6. Exercise Your DPDP Data Rights (Access / Correct / Withdraw Consent / Delete)</h2>
+        <p>Neeche form bhar kar aap apna data check, update, consent withdraw, ya permanent delete karne ki request bhej sakte hain.</p>
+
+        <form id="dataRequestForm" class="demo-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reqName">Full Name (Student or Parent) *</label>
+              <input type="text" id="reqName" required placeholder="Enter full name" />
+            </div>
+            <div class="form-group">
+              <label for="reqPhone">Phone Number *</label>
+              <input type="tel" id="reqPhone" required placeholder="10-digit mobile number" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reqEmail">Email Address *</label>
+              <input type="email" id="reqEmail" required placeholder="name@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="reqStudentId">Student ID (Optional)</label>
+              <input type="text" id="reqStudentId" placeholder="e.g. CDA-2026-001" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reqType">Request Type *</label>
+            <select id="reqType" required>
+              <option value="">-- Select Request Type --</option>
+              <option value="access">Access / Summary of My Data</option>
+              <option value="correction">Correct / Update My Data</option>
+              <option value="withdraw_consent">Withdraw Consent (Stop Placement/Marketing Sharing)</option>
+              <option value="erasure">Delete / Erase My Personal Data</option>
+              <option value="grievance">File a Privacy Grievance</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reqDetails">Request Details *</label>
+            <textarea id="reqDetails" required placeholder="Clearly describe your request..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Submit Data Request &rarr;</button>
+          <p class="form-feedback" id="dataRequestFeedback"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Code &amp; Data Academy. All Rights Reserved.</p>
+      <p><a href="index.html">Home</a> &bull; <a href="terms.html">Terms &amp; Refund Policy</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

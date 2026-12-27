@@ -1,0 +1,16 @@
+# Environment & Secret Keys (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Build
+node_modules/
+.vercel/
+dist/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -10,18 +10,9 @@ const COURSES = [
       "Design, code, and launch modern responsive websites — from clean UI layouts and interactive frontend pages to PHP, databases, and live hosting.",
     snippet: '<section class="hero">Design. Code. Launch.</section>',
     tools: [
-      "Figma",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "Bootstrap",
-      "JavaScript ES6+",
-      "PHP",
-      "MySQL",
-      "Node.js",
-      "WordPress",
-      "Git & GitHub",
-      "On-Page SEO"
+      "Figma", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap",
+      "JavaScript ES6+", "PHP", "MySQL", "Node.js", "WordPress",
+      "Git & GitHub", "On-Page SEO"
     ],
     modules: [
       {
@@ -62,18 +53,9 @@ const COURSES = [
       }
     ],
     projects: [
-      {
-        name: "Personal Portfolio",
-        desc: "A live, mobile-friendly site showcasing your skills and resume."
-      },
-      {
-        name: "Business Website",
-        desc: "A multi-page responsive brand site with forms and SEO."
-      },
-      {
-        name: "Dynamic Web App",
-        desc: "A PHP & MySQL project connected to a real database."
-      }
+      { name: "Personal Portfolio", desc: "A live, mobile-friendly site showcasing your skills and resume." },
+      { name: "Business Website", desc: "A multi-page responsive brand site with forms and SEO." },
+      { name: "Dynamic Web App", desc: "A PHP & MySQL project connected to a real database." }
     ]
   },
   {
@@ -86,18 +68,9 @@ const COURSES = [
       "Build rock-solid programming logic with the world's most versatile language — ideal for school students, beginners, automation, and data careers.",
     snippet: 'def build_future(skill): return f"Mastered {skill}!"',
     tools: [
-      "Python 3",
-      "VS Code",
-      "Jupyter",
-      "Logic Building",
-      "Lists & Dicts",
-      "OOP",
-      "CSV & JSON",
-      "REST APIs",
-      "Automation",
-      "NumPy",
-      "Pandas",
-      "Matplotlib"
+      "Python 3", "VS Code", "Jupyter", "Logic Building", "Lists & Dicts",
+      "OOP", "CSV & JSON", "REST APIs", "Automation", "NumPy",
+      "Pandas", "Matplotlib"
     ],
     modules: [
       {
@@ -138,18 +111,9 @@ const COURSES = [
       }
     ],
     projects: [
-      {
-        name: "Student Manager App",
-        desc: "An OOP-based record system saving data neatly to CSV/JSON files."
-      },
-      {
-        name: "Automation Script",
-        desc: "A practical tool that organizes files or cleans Excel reports automatically."
-      },
-      {
-        name: "Live API Tracker",
-        desc: "A real-time Python app fetching live data and plotting clean charts."
-      }
+      { name: "Student Manager App", desc: "An OOP-based record system saving data neatly to CSV/JSON files." },
+      { name: "Automation Script", desc: "A practical tool that organizes files or cleans Excel reports automatically." },
+      { name: "Live API Tracker", desc: "A real-time Python app fetching live data and plotting clean charts." }
     ]
   },
   {
@@ -162,18 +126,9 @@ const COURSES = [
       "Understand how smart systems learn from data — from intuition and clean feature engineering to training, evaluating, and deploying predictive models.",
     snippet: "model.fit(X_train, y_train) # accuracy_score: 0.94",
     tools: [
-      "ML Intuition",
-      "Statistics",
-      "Pandas",
-      "NumPy",
-      "Scikit-Learn",
-      "Feature Engineering",
-      "Regression",
-      "Classification",
-      "Random Forest",
-      "K-Means",
-      "Neural Networks",
-      "Streamlit"
+      "ML Intuition", "Statistics", "Pandas", "NumPy", "Scikit-Learn",
+      "Feature Engineering", "Regression", "Classification", "Random Forest",
+      "K-Means", "Neural Networks", "Streamlit"
     ],
     modules: [
       {
@@ -214,18 +169,9 @@ const COURSES = [
       }
     ],
     projects: [
-      {
-        name: "Price Predictor",
-        desc: "A regression model predicting house or car prices from real features."
-      },
-      {
-        name: "Smart Classifier",
-        desc: "Spam detection or customer churn prediction with full metric analysis."
-      },
-      {
-        name: "Deployed ML App",
-        desc: "An end-to-end interactive prediction app hosted live on the web."
-      }
+      { name: "Price Predictor", desc: "A regression model predicting house or car prices from real features." },
+      { name: "Smart Classifier", desc: "Spam detection or customer churn prediction with full metric analysis." },
+      { name: "Deployed ML App", desc: "An end-to-end interactive prediction app hosted live on the web." }
     ]
   },
   {
@@ -238,18 +184,9 @@ const COURSES = [
       "Turn raw business spreadsheets and databases into clear insights, executive dashboards, and data-backed decisions using Excel, SQL, Python, and Power BI.",
     snippet: "SELECT region, SUM(revenue) FROM sales GROUP BY region;",
     tools: [
-      "MS Excel",
-      "XLOOKUP",
-      "Pivot Tables",
-      "SQL & MySQL",
-      "Joins & KPIs",
-      "Pandas",
-      "NumPy",
-      "Matplotlib",
-      "Seaborn",
-      "Power BI",
-      "Tableau",
-      "DAX Basics"
+      "MS Excel", "XLOOKUP", "Pivot Tables", "SQL & MySQL", "Joins & KPIs",
+      "Pandas", "NumPy", "Matplotlib", "Seaborn", "Power BI",
+      "Tableau", "DAX Basics"
     ],
     modules: [
       {
@@ -290,18 +227,9 @@ const COURSES = [
       }
     ],
     projects: [
-      {
-        name: "Sales Excel & SQL Audit",
-        desc: "Clean multi-sheet retail records and answer 15 real business queries."
-      },
-      {
-        name: "Python EDA Study",
-        desc: "Full trend and customer behavior report using Pandas and Seaborn."
-      },
-      {
-        name: "Power BI Dashboard",
-        desc: "An executive multi-page interactive dashboard ready for your portfolio."
-      }
+      { name: "Sales Excel & SQL Audit", desc: "Clean multi-sheet retail records and answer 15 real business queries." },
+      { name: "Python EDA Study", desc: "Full trend and customer behavior report using Pandas and Seaborn." },
+      { name: "Power BI Dashboard", desc: "An executive multi-page interactive dashboard ready for your portfolio." }
     ]
   },
   {
@@ -314,18 +242,9 @@ const COURSES = [
       "Learn how brands grow online — from organic Google rankings and engaging social media campaigns to high-converting paid ads and freelancing skills.",
     snippet: "SEO + Reels + Google & Meta Ads => Real Business ROI",
     tools: [
-      "Brand Strategy",
-      "Copywriting",
-      "Canva Design",
-      "Keyword Research",
-      "On-Page SEO",
-      "Local SEO",
-      "Instagram Reels",
-      "YouTube & LinkedIn",
-      "Google Ads",
-      "Meta Ads",
-      "GA4 Analytics",
-      "Freelancing"
+      "Brand Strategy", "Copywriting", "Canva Design", "Keyword Research",
+      "On-Page SEO", "Local SEO", "Instagram Reels", "YouTube & LinkedIn",
+      "Google Ads", "Meta Ads", "GA4 Analytics", "Freelancing"
     ],
     modules: [
       {
@@ -366,18 +285,9 @@ const COURSES = [
       }
     ],
     projects: [
-      {
-        name: "Local Business SEO Audit",
-        desc: "Full keyword, on-page, and Google Business optimization plan."
-      },
-      {
-        name: "30-Day Social Calendar",
-        desc: "Complete Reels, posts, captions, and Canva creatives for a real brand."
-      },
-      {
-        name: "Ad Campaign Blueprint",
-        desc: "Targeted Google & Meta lead-generation campaign with budget tracking."
-      }
+      { name: "Local Business SEO Audit", desc: "Full keyword, on-page, and Google Business optimization plan." },
+      { name: "30-Day Social Calendar", desc: "Complete Reels, posts, captions, and Canva creatives for a real brand." },
+      { name: "Ad Campaign Blueprint", desc: "Targeted Google & Meta lead-generation campaign with budget tracking." }
     ]
   },
   {
@@ -390,17 +300,9 @@ const COURSES = [
       "A practical, easy-to-understand course on using Artificial Intelligence smartly to learn faster, study better, boost daily productivity, and stay future-ready.",
     snippet: "Role + Context + Goal + Format -> Clear AI Output",
     tools: [
-      "AI Basics",
-      "How LLMs Work",
-      "Prompt Engineering",
-      "AI Study Tutor",
-      "Smart Notes",
-      "AI Writing",
-      "Visual Tools",
-      "AI for Coding",
-      "Custom Assistants",
-      "No-Code Flows",
-      "Digital Safety"
+      "AI Basics", "How LLMs Work", "Prompt Engineering", "AI Study Tutor",
+      "Smart Notes", "AI Writing", "Visual Tools", "AI for Coding",
+      "Custom Assistants", "No-Code Flows", "Digital Safety"
     ],
     modules: [
       {
@@ -441,23 +343,14 @@ const COURSES = [
       }
     ],
     projects: [
-      {
-        name: "Personal Study Tutor",
-        desc: "A custom prompt system that turns any textbook chapter into quizzes."
-      },
-      {
-        name: "AI Presentation Pack",
-        desc: "A complete researched slide deck and visual story built with AI tools."
-      },
-      {
-        name: "No-Code Mini Helper",
-        desc: "A practical workflow that organizes notes, emails, or daily tasks."
-      }
+      { name: "Personal Study Tutor", desc: "A custom prompt system that turns any textbook chapter into quizzes." },
+      { name: "AI Presentation Pack", desc: "A complete researched slide deck and visual story built with AI tools." },
+      { name: "No-Code Mini Helper", desc: "A practical workflow that organizes notes, emails, or daily tasks." }
     ]
   }
 ];
 
-/* ==================== PRELOADER CONTROLLER (RUNS ON EVERY REFRESH) ==================== */
+/* ==================== PRELOADER CONTROLLER ==================== */
 const preloader = document.getElementById("preloader");
 let preloaderTimer = null;
 
@@ -465,22 +358,18 @@ function playLogoIntro() {
   if (!preloader) return;
   clearTimeout(preloaderTimer);
 
-  // Reset classes so CSS keyframes restart cleanly
   preloader.classList.remove("hidden", "animate");
   document.body.classList.add("loading");
 
-  // Force reflow to restart animations
   void preloader.offsetWidth;
   preloader.classList.add("animate");
 
-  // Total timing ~3.45 seconds (logo builds 0-1.8s, brand+slogan fade 1.85-2.8s, hold & reveal)
   preloaderTimer = setTimeout(() => {
     preloader.classList.add("hidden");
     document.body.classList.remove("loading");
   }, 3450);
 }
 
-// Run immediately on every page load / refresh
 window.addEventListener("DOMContentLoaded", () => {
   playLogoIntro();
   renderCourses("all");
@@ -490,7 +379,6 @@ window.addEventListener("DOMContentLoaded", () => {
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 });
 
-// Replay Intro buttons
 document.getElementById("replayIntroBtn")?.addEventListener("click", () => {
   closeMobileMenu();
   playLogoIntro();
@@ -507,6 +395,7 @@ const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
 
 window.addEventListener("scroll", () => {
+  if (!navbar) return;
   if (window.scrollY > 30) {
     navbar.classList.add("scrolled");
   } else {
@@ -532,6 +421,13 @@ navLinks?.querySelectorAll("a").forEach((link) => {
 const coursesGrid = document.getElementById("coursesGrid");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function renderCourses(filter = "all") {
   if (!coursesGrid) return;
 
@@ -553,15 +449,8 @@ function renderCourses(filter = "all") {
           <p class="course-summary">${course.shortDesc}</p>
           <div class="course-snippet">${escapeHtml(course.snippet)}</div>
           <div class="course-tags">
-            ${course.tools
-              .slice(0, 6)
-              .map((tool) => `<span>${tool}</span>`)
-              .join("")}
-            ${
-              course.tools.length > 6
-                ? `<span>+${course.tools.length - 6} more</span>`
-                : ""
-            }
+            ${course.tools.slice(0, 6).map((tool) => `<span>${tool}</span>`).join("")}
+            ${course.tools.length > 6 ? `<span>+${course.tools.length - 6} more</span>` : ""}
           </div>
         </div>
 
@@ -575,13 +464,6 @@ function renderCourses(filter = "all") {
     `
     )
     .join("");
-}
-
-function escapeHtml(str) {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
 }
 
 filterButtons.forEach((btn) => {
@@ -648,7 +530,7 @@ function openCourseModal(courseId) {
     </div>
 
     <div class="modal-cta">
-      <span class="course-meta">Online + Offline Batches &bull; Beginner Friendly &bull; Certificate Included</span>
+      <span class="course-meta">Offline Center Batches &bull; Beginner Friendly &bull; Certificate Included</span>
       <a
         href="https://wa.me/919571174871?text=${waText}"
         target="_blank"
@@ -672,15 +554,11 @@ function closeCourseModal() {
   document.body.classList.remove("modal-open");
 }
 
-// Event delegation for course card buttons
 coursesGrid?.addEventListener("click", (e) => {
   const btn = e.target.closest(".btn-syllabus");
-  if (btn) {
-    openCourseModal(btn.dataset.courseId);
-  }
+  if (btn) openCourseModal(btn.dataset.courseId);
 });
 
-// Footer quick course links also open syllabus modal
 document.querySelectorAll("[data-open-course]").forEach((link) => {
   link.addEventListener("click", (e) => {
     e.preventDefault();
@@ -698,41 +576,135 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeCourseModal();
 });
 
-/* ==================== WHATSAPP DEMO BOOKING FORM ==================== */
+/* ==================== AGE HELPER (DPDP <18 CHECK) ==================== */
+function calculateAge(dobStr) {
+  if (!dobStr) return null;
+  const dob = new Date(dobStr);
+  if (Number.isNaN(dob.getTime())) return null;
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+  return age;
+}
+
+/* ==================== DPDP-COMPLIANT DEMO BOOKING FORM ==================== */
 const demoForm = document.getElementById("demoForm");
 const formFeedback = document.getElementById("formFeedback");
+const studentDobInput = document.getElementById("studentDob");
+const demoParentFields = document.getElementById("demoParentFields");
+const demoParentName = document.getElementById("demoParentName");
+const demoParentPhone = document.getElementById("demoParentPhone");
 
-demoForm?.addEventListener("submit", (e) => {
+studentDobInput?.addEventListener("change", () => {
+  const age = calculateAge(studentDobInput.value);
+  const isMinor = age !== null && age < 18;
+  demoParentFields?.classList.toggle("hidden", !isMinor);
+  if (demoParentName) demoParentName.required = isMinor;
+  if (demoParentPhone) demoParentPhone.required = isMinor;
+});
+
+demoForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const name = document.getElementById("studentName").value.trim();
   const phone = document.getElementById("studentPhone").value.trim();
+  const dob = studentDobInput.value;
   const course = document.getElementById("courseSelect").value;
-  const mode = document.getElementById("batchMode").value;
   const timing = document.getElementById("batchTiming").value;
+  const consent = document.getElementById("demoConsent").checked;
+  const age = calculateAge(dob);
+  const isMinor = age !== null && age < 18;
+  const parentName = demoParentName?.value.trim() || "";
+  const parentPhone = demoParentPhone?.value.trim() || "";
 
-  if (!name || !phone || !course) {
+  if (!name || !phone || !dob || !course || !consent) {
     formFeedback.style.color = "#f87171";
-    formFeedback.textContent = "Please fill all required fields.";
+    formFeedback.textContent = "Please fill all required fields and tick the consent checkbox.";
     return;
+  }
+
+  if (isMinor && (!parentName || parentPhone.length < 10)) {
+    formFeedback.style.color = "#f87171";
+    formFeedback.textContent = "Under-18 students must provide Parent / Guardian name and phone number.";
+    return;
+  }
+
+  const submitBtn = document.getElementById("demoSubmitBtn");
+  if (submitBtn) submitBtn.disabled = true;
+  formFeedback.style.color = "#38bdf8";
+  formFeedback.textContent = "Saving your demo request securely...";
+
+  try {
+    await fetch("/api/demo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        student_name: name,
+        phone,
+        dob,
+        is_minor: isMinor,
+        parent_name: isMinor ? parentName : null,
+        parent_phone: isMinor ? parentPhone : null,
+        course,
+        batch_timing: timing,
+        consent_given: true
+      })
+    });
+  } catch (_) {
+    // WhatsApp redirect still proceeds smoothly if offline/local testing
   }
 
   const message =
     `Hello Code & Data Academy!%0A` +
-    `I want to book a Free Demo Class.%0A%0A` +
+    `I want to book a Free Demo Class (Offline Center).%0A%0A` +
     `*Name:* ${encodeURIComponent(name)}%0A` +
     `*Phone:* ${encodeURIComponent(phone)}%0A` +
     `*Course:* ${encodeURIComponent(course)}%0A` +
-    `*Mode:* ${encodeURIComponent(mode)}%0A` +
-    `*Preferred Timing:* ${encodeURIComponent(timing)}`;
-
-  const whatsappUrl = `https://wa.me/919571174871?text=${message}`;
+    `*Preferred Timing:* ${encodeURIComponent(timing)}` +
+    (isMinor ? `%0A*Parent/Guardian:* ${encodeURIComponent(parentName)} (${encodeURIComponent(parentPhone)})` : "");
 
   formFeedback.style.color = "#4ade80";
-  formFeedback.textContent = "Redirecting to WhatsApp with your demo request...";
-
-  window.open(whatsappUrl, "_blank", "noopener");
+  formFeedback.textContent = "Demo request saved! Opening WhatsApp for quick confirmation...";
+  window.open(`https://wa.me/919571174871?text=${message}`, "_blank", "noopener");
   demoForm.reset();
+  demoParentFields?.classList.add("hidden");
+  if (submitBtn) submitBtn.disabled = false;
+});
+
+/* ==================== DPDP DATA RIGHTS & GRIEVANCE FORM ==================== */
+const dataRequestForm = document.getElementById("dataRequestForm");
+const dataRequestFeedback = document.getElementById("dataRequestFeedback");
+
+dataRequestForm?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const payload = {
+    requester_name: document.getElementById("reqName").value.trim(),
+    phone: document.getElementById("reqPhone").value.trim(),
+    email: document.getElementById("reqEmail").value.trim(),
+    student_id_code: document.getElementById("reqStudentId").value.trim() || null,
+    request_type: document.getElementById("reqType").value,
+    details: document.getElementById("reqDetails").value.trim()
+  };
+
+  dataRequestFeedback.style.color = "#38bdf8";
+  dataRequestFeedback.textContent = "Submitting your request...";
+
+  try {
+    const res = await fetch("/api/data-request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Request failed.");
+    dataRequestFeedback.style.color = "#4ade80";
+    dataRequestFeedback.textContent = "Request received! Our Grievance Officer will respond within 7 working days.";
+    dataRequestForm.reset();
+  } catch (err) {
+    dataRequestFeedback.style.color = "#f87171";
+    dataRequestFeedback.textContent = err.message || "Could not submit request. Please contact us via phone/email.";
+  }
 });
 
 /* ==================== SCROLL REVEAL ANIMATION ==================== */

@@ -6,9 +6,11 @@
   <title>Code &amp; Data Academy | Learn • Build • Grow</title>
   <meta
     name="description"
-    content="Code & Data Academy, Fatehpur Shekhawati, Sikar — Practical, beginner-friendly courses in Web Development, Python, Machine Learning, Data Analytics, Digital Marketing, and AI & Learning."
+    content="Code & Data Academy, Fatehpur Shekhawati, Sikar — Practical, beginner-friendly offline courses in Web Development, Python, Machine Learning, Data Analytics, Digital Marketing, and AI & Learning."
   />
-  <!-- ==================== FAVICON (CHROME & PINNED TAB ICON) ==================== -->
+  <link rel="canonical" href="https://code-and-data-academy.vercel.app/" />
+
+  <!-- ==================== FAVICON ==================== -->
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.png" />
@@ -21,10 +23,10 @@
   <meta property="og:title" content="Code & Data Academy | Learn • Build • Grow" />
   <meta
     property="og:description"
-    content="Beginner-friendly coding, Python, Web Development, Machine Learning, Data Analytics, Digital Marketing & AI coaching in Fatehpur Shekhawati, Sikar. Book your Free Demo Class!"
+    content="Practical offline coding, Python, Web Development, Machine Learning, Data Analytics, Digital Marketing & AI coaching in Fatehpur Shekhawati, Sikar. Book your Free Demo Class!"
   />
-  <meta property="og:url" content="https://code-and-data-academy.vercel.app//" />
-  <meta property="og:image" content="https://code-and-data-academy.vercel.app//og-image.jpeg" />
+  <meta property="og:url" content="https://code-and-data-academy.vercel.app/" />
+  <meta property="og:image" content="https://code-and-data-academy.vercel.app/og-image.jpeg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="450" />
@@ -32,9 +34,29 @@
   <meta name="twitter:title" content="Code & Data Academy | Learn • Build • Grow" />
   <meta
     name="twitter:description"
-    content="Practical Coding, Data & AI courses with hands-on projects in Fatehpur Shekhawati. Online + Offline batches available."
+    content="Practical offline Coding, Data & AI courses with hands-on projects in Fatehpur Shekhawati, Sikar."
   />
-  <meta name="twitter:image" content="https://code-and-data-academy.vercel.app//og-image.jpeg" />
+  <meta name="twitter:image" content="https://code-and-data-academy.vercel.app/og-image.jpeg" />
+
+  <!-- ==================== LOCAL SEO STRUCTURED DATA (JSON-LD) ==================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Code & Data Academy",
+    "url": "https://code-and-data-academy.vercel.app/",
+    "telephone": "+91-9571174871",
+    "description": "Practical offline computer coaching and skill training institute in Fatehpur Shekhawati, Sikar offering Web Development, Python, Machine Learning, Data Analytics, Digital Marketing, and AI & Learning.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Bhagwan Plaza, 1st Floor, Near Axis Bank",
+      "addressLocality": "Fatehpur Shekhawati",
+      "addressRegion": "Rajasthan",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -72,127 +94,37 @@
             </filter>
           </defs>
 
-          <!-- Dark Circular Backdrop -->
           <circle class="logo-core-bg" cx="150" cy="150" r="118" fill="#03132E" />
-
-          <!-- Outer Tech HUD Rings -->
-          <circle
-            class="tech-ring ring-outer"
-            cx="150" cy="150" r="138"
-            fill="none"
-            stroke="url(#ringGrad)"
-            stroke-width="5"
-            stroke-linecap="round"
-            filter="url(#neonGlow)"
-          />
-          <circle
-            class="tech-ring ring-mid"
-            cx="150" cy="150" r="126"
-            fill="none"
-            stroke="#00C8FF"
-            stroke-width="3"
-            stroke-dasharray="58 22 24 18 85 26"
-            stroke-linecap="round"
-          />
-          <circle
-            class="tech-ring ring-inner"
-            cx="150" cy="150" r="114"
-            fill="none"
-            stroke="#0A6CFF"
-            stroke-width="2.5"
-            stroke-dasharray="32 16 70 20 18 14"
-          />
-
-          <!-- Construction Pulse Flash Ring -->
+          <circle class="tech-ring ring-outer" cx="150" cy="150" r="138" fill="none" stroke="url(#ringGrad)" stroke-width="5" stroke-linecap="round" filter="url(#neonGlow)" />
+          <circle class="tech-ring ring-mid" cx="150" cy="150" r="126" fill="none" stroke="#00C8FF" stroke-width="3" stroke-dasharray="58 22 24 18 85 26" stroke-linecap="round" />
+          <circle class="tech-ring ring-inner" cx="150" cy="150" r="114" fill="none" stroke="#0A6CFF" stroke-width="2.5" stroke-dasharray="32 16 70 20 18 14" />
           <circle class="lock-pulse" cx="150" cy="150" r="95" fill="none" stroke="#00F0FF" stroke-width="4" />
 
-          <!-- ===== 5 CONSTRUCTION PIECES ===== -->
-          <!-- Piece 1: Left White 'C' Shell -->
           <g class="piece piece-1">
-            <path
-              d="M 154 96
-                 L 116 96
-                 C 85 96, 62 120, 62 150
-                 C 62 180, 85 204, 116 204
-                 L 154 204
-                 L 138 182
-                 L 116 182
-                 C 98 182, 85 168, 85 150
-                 C 85 132, 98 118, 116 118
-                 L 138 118 Z"
-              fill="#FFFFFF"
-            />
+            <path d="M 154 96 L 116 96 C 85 96, 62 120, 62 150 C 62 180, 85 204, 116 204 L 154 204 L 138 182 L 116 182 C 98 182, 85 168, 85 150 C 85 132, 98 118, 116 118 L 138 118 Z" fill="#FFFFFF" />
           </g>
-
-          <!-- Piece 2: Right Cyan 'D' Shell -->
           <g class="piece piece-2">
-            <path
-              d="M 164 96
-                 L 184 96
-                 C 215 96, 238 120, 238 150
-                 C 238 180, 215 204, 184 204
-                 L 164 204
-                 L 148 182
-                 L 184 182
-                 C 202 182, 215 168, 215 150
-                 C 215 132, 202 118, 184 118
-                 L 148 118 Z"
-              fill="url(#cyanGrad)"
-            />
+            <path d="M 164 96 L 184 96 C 215 96, 238 120, 238 150 C 238 180, 215 204, 184 204 L 164 204 L 148 182 L 184 182 C 202 182, 215 168, 215 150 C 215 132, 202 118, 184 118 L 148 118 Z" fill="url(#cyanGrad)" />
           </g>
-
-          <!-- Piece 3: Left Angle Bracket '<' -->
           <g class="piece piece-3">
-            <path
-              d="M 134 134 L 111 150 L 134 166"
-              fill="none"
-              stroke="#FFFFFF"
-              stroke-width="9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+            <path d="M 134 134 L 111 150 L 134 166" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
           </g>
-
-          <!-- Piece 4: Center Slash '/' -->
           <g class="piece piece-4">
-            <path
-              d="M 157 129 L 143 171"
-              fill="none"
-              stroke="#FFFFFF"
-              stroke-width="9"
-              stroke-linecap="round"
-            />
+            <path d="M 157 129 L 143 171" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
           </g>
-
-          <!-- Piece 5: Right Angle Bracket '>' -->
           <g class="piece piece-5">
-            <path
-              d="M 166 134 L 189 150 L 166 166"
-              fill="none"
-              stroke="#FFFFFF"
-              stroke-width="9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+            <path d="M 166 134 L 189 150 L 166 166" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
           </g>
         </svg>
       </div>
 
-      <!-- Brand & Slogan Fade-In after Logo Construction -->
       <div class="preloader-brand">
-        <div class="preloader-title">
-          CODE <span>&amp;</span> DATA ACADEMY
-        </div>
+        <div class="preloader-title">CODE <span>&amp;</span> DATA ACADEMY</div>
         <div class="preloader-slogan">
-          <span>Learn</span>
-          <i class="dot"></i>
-          <span>Build</span>
-          <i class="dot"></i>
-          <span>Grow</span>
+          <span>Learn</span><i class="dot"></i><span>Build</span><i class="dot"></i><span>Grow</span>
         </div>
       </div>
 
-      <!-- Progress Bar -->
       <div class="preloader-bar-wrap">
         <div class="preloader-bar"></div>
       </div>
@@ -219,14 +151,11 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
         <a href="#courses">Courses</a>
-        <a href="#approach">Approach</a>
-        <a href="#why-us">Why Us</a>
-        <a href="#contact">Contact</a>
-        <button type="button" class="btn-replay" id="replayIntroBtn" title="Replay Logo Construction Intro">
-          &#x21BB; Replay Intro
-        </button>
+        <a href="admission.html">Admission</a>
+        <a href="placement.html">Placement</a>
+        <a href="verify.html">Verify ID</a>
+        <a href="login.html" class="nav-login-btn">Portal Login</a>
         <a href="#contact" class="btn btn-primary btn-sm">Free Demo</a>
       </nav>
 
@@ -248,7 +177,7 @@
       <div class="hero-content reveal">
         <div class="pill-badge">
           <span class="pulse-dot"></span>
-          New Batches Open &bull; Online + Offline Classes
+          New Batches Open &bull; Offline Center Classes
         </div>
 
         <h1>
@@ -257,12 +186,12 @@
         </h1>
 
         <p class="hero-subtitle">
-          Practical, beginner-friendly coaching in Fatehpur Shekhawati designed for school students, college learners, and future tech professionals. Zero prior coding experience required.
+          Practical, beginner-friendly offline coaching in Fatehpur Shekhawati designed for school students, college learners, and future tech professionals. Zero prior coding experience required.
         </p>
 
         <div class="hero-actions">
           <a href="#courses" class="btn btn-primary">Explore 6 Courses &rarr;</a>
-          <a href="#contact" class="btn btn-outline">Book Free Demo Class</a>
+          <a href="admission.html" class="btn btn-outline">Apply for Admission</a>
         </div>
 
         <div class="hero-highlights">
@@ -285,7 +214,6 @@
         </div>
       </div>
 
-      <!-- Interactive Code Terminal Visual -->
       <div class="hero-visual reveal">
         <div class="code-card">
           <div class="code-card-header">
@@ -302,7 +230,7 @@
 <span class="c-keyword">const</span> <span class="c-var">academy</span> = {
   <span class="c-prop">name</span>: <span class="c-str">"Code &amp; Data Academy"</span>,
   <span class="c-prop">motto</span>: [<span class="c-str">"Learn"</span>, <span class="c-str">"Build"</span>, <span class="c-str">"Grow"</span>],
-  <span class="c-prop">mode</span>: <span class="c-str">"Online + Offline Batches"</span>,
+  <span class="c-prop">mode</span>: <span class="c-str">"Offline Center (Fatehpur Shekhawati)"</span>,
   <span class="c-prop">tracks</span>: [
     <span class="c-str">"Web Development"</span>,
     <span class="c-str">"Python Programming"</span>,
@@ -339,7 +267,6 @@
         </p>
       </div>
 
-      <!-- Filter Tabs -->
       <div class="filter-bar reveal" id="courseFilters">
         <button class="filter-btn active" data-filter="all">All Courses (6)</button>
         <button class="filter-btn" data-filter="coding">Coding &amp; Web</button>
@@ -347,7 +274,6 @@
         <button class="filter-btn" data-filter="marketing">Marketing</button>
       </div>
 
-      <!-- Course Cards Grid (Populated via script.js) -->
       <div class="courses-grid" id="coursesGrid"></div>
     </div>
   </section>
@@ -367,27 +293,21 @@
         <article class="pillar-card reveal">
           <div class="pillar-num">01</div>
           <h3>Learn Clearly</h3>
-          <p>
-            Simple, beginner-friendly explanations with personal doubt support in every class—no intimidating jargon, just rock-solid clarity.
-          </p>
+          <p>Simple, beginner-friendly explanations with personal doubt support in every class—no intimidating jargon, just rock-solid clarity.</p>
           <span class="pillar-badge">Zero-to-Hero Guidance</span>
         </article>
 
         <article class="pillar-card reveal">
           <div class="pillar-num">02</div>
           <h3>Build Practically</h3>
-          <p>
-            Hands-on labs, real datasets, live websites, dashboards, and practical assignments—not just boring textbook theory.
-          </p>
+          <p>Hands-on labs, real datasets, live websites, dashboards, and practical assignments—not just boring textbook theory.</p>
           <span class="pillar-badge">18+ Portfolio Projects</span>
         </article>
 
         <article class="pillar-card reveal">
           <div class="pillar-num">03</div>
           <h3>Grow Confidently</h3>
-          <p>
-            Showcaseable portfolio projects, course completion certificates, and every Saturday personality development sessions.
-          </p>
+          <p>Showcaseable portfolio projects, verifiable institute completion certificates, and every Saturday personality development sessions.</p>
           <span class="pillar-badge">Career &amp; Confidence Ready</span>
         </article>
       </div>
@@ -420,18 +340,17 @@
 
         <div class="feature-card reveal">
           <div class="feature-icon">&#128187;</div>
-          <h3>Online + Offline Classes</h3>
-          <p>Attend comfortably in person at our Fatehpur Shekhawati center or join interactive live sessions from home.</p>
+          <h3>Dedicated Lab &amp; Offline Classes</h3>
+          <p>Learn face-to-face at our Fatehpur Shekhawati center with personal doubt solving and hands-on lab practice.</p>
         </div>
 
         <div class="feature-card reveal">
           <div class="feature-icon">&#127891;</div>
-          <h3>Projects &amp; Certificate</h3>
-          <p>Every course includes hands-on practical assignments, real portfolio work, and a verified completion certificate.</p>
+          <h3>Projects &amp; Verified Certificate</h3>
+          <p>Every course includes hands-on practical assignments, real portfolio work, and an institute completion certificate verifiable online.</p>
         </div>
       </div>
 
-      <!-- Every Saturday Special Banner -->
       <div class="saturday-banner reveal">
         <div class="saturday-left">
           <span class="saturday-tag">&#9733; EVERY SATURDAY SPECIAL</span>
@@ -451,12 +370,11 @@
   <section class="section section-alt" id="contact">
     <div class="container">
       <div class="contact-grid">
-        <!-- Center Details -->
         <div class="contact-info reveal">
           <span class="section-tag">NEW BATCHES &bull; ADMISSIONS OPEN</span>
           <h2>Book Your Free Demo Class</h2>
           <p class="contact-desc">
-            Visit our center or message us on WhatsApp to discuss the best course roadmap for school, college, freelancing, or job readiness.
+            Visit our Fatehpur Shekhawati center or message us on WhatsApp to discuss the best course roadmap for school, college, freelancing, or job readiness.
           </p>
 
           <div class="info-list">
@@ -479,8 +397,8 @@
             <div class="info-card">
               <div class="info-icon">&#128197;</div>
               <div>
-                <h4>Batch Modes &amp; Timings</h4>
-                <p>Online + Offline Batches &bull; Morning &amp; Evening Timings</p>
+                <h4>Batch Mode &amp; Timings</h4>
+                <p>Offline Batches (Fatehpur Center) &bull; Morning &amp; Evening Timings</p>
               </div>
             </div>
           </div>
@@ -498,10 +416,10 @@
           </div>
         </div>
 
-        <!-- Demo Booking Form -->
+        <!-- DPDP-Compliant Demo Booking Form -->
         <div class="contact-form-wrap reveal">
           <h3>Reserve Your Free Demo Seat</h3>
-          <p class="form-sub">Form submit karte hi aapki details directly academy WhatsApp par ready ho jayengi.</p>
+          <p class="form-sub">Form submit karte hi aapki inquiry securely save hogi aur WhatsApp confirmation ready ho jayega.</p>
 
           <form id="demoForm" class="demo-form">
             <div class="form-group">
@@ -509,31 +427,45 @@
               <input type="text" id="studentName" placeholder="Enter your full name" required />
             </div>
 
-            <div class="form-group">
-              <label for="studentPhone">Phone / WhatsApp Number *</label>
-              <input type="tel" id="studentPhone" placeholder="e.g. 9876543210" required />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentPhone">Phone / WhatsApp Number *</label>
+                <input type="tel" id="studentPhone" placeholder="e.g. 9876543210" pattern="[0-9+\-\s]{10,15}" required />
+              </div>
+
+              <div class="form-group">
+                <label for="studentDob">Date of Birth *</label>
+                <input type="date" id="studentDob" required />
+              </div>
             </div>
 
-            <div class="form-group">
-              <label for="courseSelect">Select Course *</label>
-              <select id="courseSelect" required>
-                <option value="">-- Choose a Course --</option>
-                <option value="Web Development">01. Web Development (Frontend, PHP &amp; Launch)</option>
-                <option value="Python Programming">02. Python Programming (Logic, OOP &amp; Automation)</option>
-                <option value="Machine Learning">03. Machine Learning (Algorithms &amp; Deployment)</option>
-                <option value="Data Analytics">04. Data Analytics (Excel, SQL, Python &amp; Power BI)</option>
-                <option value="Digital Marketing">05. Digital Marketing (SEO, Social &amp; Paid Ads)</option>
-                <option value="AI & Learning">06. AI &amp; Learning (Prompts, Tools &amp; Workflows)</option>
-                <option value="Need Guidance / Not Sure">Not Sure — Need Career Counseling</option>
-              </select>
+            <!-- Auto-shown only if Student Age < 18 (DPDP Act 2023) -->
+            <div id="demoParentFields" class="minor-box hidden">
+              <div class="minor-box-title">&#9888; Student Age Under 18 — Parent / Guardian Consent Required</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="demoParentName">Parent / Guardian Name *</label>
+                  <input type="text" id="demoParentName" placeholder="Father / Mother / Guardian name" />
+                </div>
+                <div class="form-group">
+                  <label for="demoParentPhone">Parent Phone Number *</label>
+                  <input type="tel" id="demoParentPhone" placeholder="10-digit parent mobile" />
+                </div>
+              </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="batchMode">Preferred Mode</label>
-                <select id="batchMode">
-                  <option value="Offline (Center)">Offline (Fatehpur Center)</option>
-                  <option value="Online (Live)">Online (Live Interactive)</option>
+                <label for="courseSelect">Select Course *</label>
+                <select id="courseSelect" required>
+                  <option value="">-- Choose a Course --</option>
+                  <option value="Web Development">01. Web Development</option>
+                  <option value="Python Programming">02. Python Programming</option>
+                  <option value="Machine Learning">03. Machine Learning</option>
+                  <option value="Data Analytics">04. Data Analytics</option>
+                  <option value="Digital Marketing">05. Digital Marketing</option>
+                  <option value="AI & Learning">06. AI &amp; Learning</option>
+                  <option value="Need Guidance / Not Sure">Not Sure — Need Counseling</option>
                 </select>
               </div>
 
@@ -547,8 +479,18 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-full">
-              Book Free Demo via WhatsApp &rarr;
+            <div class="dpdp-notice">
+              <strong>Privacy Notice (DPDP Act 2023):</strong> Hum aapka naam, phone, DOB aur course preference sirf Free Demo Class schedule aur counseling contact ke liye use karenge. Aap kabhi bhi data delete ya consent withdraw kar sakte hain.
+              <a href="privacy-policy.html">Privacy Policy padhein</a>.
+            </div>
+
+            <label class="consent-check">
+              <input type="checkbox" id="demoConsent" required />
+              <span>Main (ya under-18 hone par mera Parent/Guardian) demo class contact ke liye apna data submit karne ki sahmati deta/deti hoon.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-full" id="demoSubmitBtn">
+              Book Free Demo Class &rarr;
             </button>
             <p class="form-feedback" id="formFeedback"></p>
           </form>
@@ -581,12 +523,20 @@
       </div>
 
       <div class="footer-links">
-        <h4>Quick Links</h4>
-        <a href="#home">Home</a>
-        <a href="#approach">Our Approach</a>
-        <a href="#why-us">Why Trust Us</a>
-        <a href="#contact">Book Free Demo</a>
+        <h4>Academy &amp; Portals</h4>
+        <a href="admission.html">Online Admission Form</a>
+        <a href="placement.html">Training &amp; Placement Cell</a>
+        <a href="verify.html">Verify Student ID / Certificate</a>
+        <a href="login.html">Student &amp; Admin Login</a>
         <button type="button" class="footer-replay-link" id="footerReplayBtn">Replay Logo Intro</button>
+      </div>
+
+      <div class="footer-links">
+        <h4>Legal &amp; DPDP Rights</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Refund Policy</a>
+        <a href="privacy-policy.html#data-rights">Withdraw Consent / Delete Data</a>
+        <a href="terms.html#grievance">Grievance Officer</a>
       </div>
     </div>
 

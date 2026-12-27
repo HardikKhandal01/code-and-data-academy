@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Admission &amp; Student Profile | Code &amp; Data Academy</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-text">
+          <strong>Code <span>&amp;</span> Data</strong>
+          <small>ACADEMY</small>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="admission.html">Admission</a>
+        <a href="placement.html">Placement</a>
+        <a href="verify.html">Verify ID</a>
+        <a href="login.html" class="nav-login-btn">Portal Login</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-tag">OFFLINE CENTER &bull; FATEHPUR SHEKHAWATI</span>
+      <h1>Student Admission &amp; Profile Form</h1>
+      <p>Admission submit hone par aapko unique Student ID (e.g., <code>CDA-2026-001</code>) aur portal access mil jayega.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <form id="admissionForm" class="card-panel demo-form">
+        <h2>1. Student Personal Details</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admName">Student Full Name *</label>
+            <input type="text" id="admName" required placeholder="Full legal name" />
+          </div>
+          <div class="form-group">
+            <label for="admParent">Father's / Mother's Name *</label>
+            <input type="text" id="admParent" required placeholder="Father or Mother name" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admDob">Date of Birth * (Age Auto-Check)</label>
+            <input type="date" id="admDob" required />
+          </div>
+          <div class="form-group">
+            <label for="admEmail">Email Address *</label>
+            <input type="email" id="admEmail" required placeholder="student@example.com" />
+          </div>
+        </div>
+
+        <!-- DPDP <18 Verifiable Parental Consent Box -->
+        <div id="admMinorBox" class="minor-box hidden">
+          <div class="minor-box-title">&#9888; Under-18 Student — Verifiable Parental Consent Mandatory (DPDP Act 2023)</div>
+          <p style="font-size:0.84rem;color:#fef9c3;margin:0;">Parent/Guardian ke email par 6-digit verification OTP bheja jayega. Bina OTP verify kiye under-18 admission submit nahi hoga.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="admGuardianName">Parent / Guardian Full Name *</label>
+              <input type="text" id="admGuardianName" placeholder="Guardian full name" />
+            </div>
+            <div class="form-group">
+              <label for="admGuardianPhone">Parent Mobile Number *</label>
+              <input type="tel" id="admGuardianPhone" placeholder="10-digit parent phone" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="admGuardianEmail">Parent Email (For OTP Verification) *</label>
+              <input type="email" id="admGuardianEmail" placeholder="parent@example.com" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <button type="button" id="sendParentOtpBtn" class="btn btn-outline">Send Parent OTP &rarr;</button>
+            </div>
+          </div>
+          <div class="form-row" id="otpVerifyRow">
+            <div class="form-group">
+              <label for="admParentOtp">Enter 6-Digit Parent OTP *</label>
+              <input type="text" id="admParentOtp" maxlength="6" placeholder="e.g. 482910" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <span id="otpStatusText" class="form-feedback"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admPhone">Mobile Number *</label>
+            <input type="tel" id="admPhone" required placeholder="10-digit mobile" />
+          </div>
+          <div class="form-group">
+            <label for="admWhatsapp">WhatsApp Number</label>
+            <input type="tel" id="admWhatsapp" placeholder="Same or different WhatsApp" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admEmergency">Emergency Contact Number *</label>
+            <input type="tel" id="admEmergency" required placeholder="Parent / family emergency number" />
+          </div>
+          <div class="form-group">
+            <label for="admPhoto">Passport Size Photo (JPG/PNG, Max 2 MB)</label>
+            <input type="file" id="admPhoto" accept="image/jpeg,image/png" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="admAddress">Full Address *</label>
+          <input type="text" id="admAddress" required placeholder="Ward / Mohalla / Landmark" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admCity">City / Town *</label>
+            <input type="text" id="admCity" value="Fatehpur Shekhawati" required />
+          </div>
+          <div class="form-group">
+            <label for="admDistrict">District *</label>
+            <input type="text" id="admDistrict" value="Sikar" required />
+          </div>
+        </div>
+
+        <h2>2. Academic &amp; Course Selection</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admQual">Highest Qualification *</label>
+            <select id="admQual" required>
+              <option value="">-- Select Qualification --</option>
+              <option value="School (Class 8-10)">School (Class 8–10)</option>
+              <option value="11th / 12th">11th / 12th</option>
+              <option value="Undergraduate (BA/BSc/BCom/BCA/BTech)">Undergraduate (College)</option>
+              <option value="Graduate / Postgraduate">Graduate / Postgraduate</option>
+              <option value="Working / Other">Working / Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="admCollege">School / College Name</label>
+            <input type="text" id="admCollege" placeholder="Current or last school/college" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admCourse">Select Course *</label>
+            <select id="admCourse" required>
+              <option value="">-- Choose a Course --</option>
+              <option value="Web Development">01. Web Development</option>
+              <option value="Python Programming">02. Python Programming</option>
+              <option value="Machine Learning">03. Machine Learning</option>
+              <option value="Data Analytics">04. Data Analytics</option>
+              <option value="Digital Marketing">05. Digital Marketing</option>
+              <option value="AI & Learning">06. AI &amp; Learning</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="admBatch">Preferred Offline Batch Timing *</label>
+            <select id="admBatch" required>
+              <option value="Morning Batch">Morning Batch</option>
+              <option value="Evening Batch">Evening Batch</option>
+              <option value="Flexible">Flexible</option>
+            </select>
+          </div>
+        </div>
+
+        <h2>3. Student Skill Profile (Helps Us Personalize Training)</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="profComputer">Computer Knowledge Level</label>
+            <select id="profComputer">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="profCoding">Prior Coding Experience</label>
+            <select id="profCoding">
+              <option value="Zero / None">Zero / None</option>
+              <option value="Basic">Basic</option>
+              <option value="Intermediate">Intermediate</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="profEnglish">English Communication Level</label>
+            <select id="profEnglish">
+              <option value="Beginner">Beginner</option>
+              <option value="Average">Average</option>
+              <option value="Confident">Confident</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="profGoal">Primary Career Goal</label>
+            <select id="profGoal">
+              <option value="Job / Placement">Job / Placement</option>
+              <option value="Freelancing">Freelancing</option>
+              <option value="School / College Foundation">School / College Foundation</option>
+              <option value="Business / Startup">Business / Startup</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="profRole">Preferred Job Role (Optional)</label>
+            <input type="text" id="profRole" placeholder="e.g. Web Developer, Data Analyst" />
+          </div>
+          <div class="form-group">
+            <label for="profLoc">Preferred Work Location (Optional)</label>
+            <input type="text" id="profLoc" placeholder="e.g. Jaipur, Delhi NCR, Remote" />
+          </div>
+        </div>
+
+        <div class="dpdp-notice">
+          <strong>Privacy Notice (DPDP Act 2023):</strong> Aapka admission data sirf enrollment, internal Student ID (<code>CDA-YYYY-XXX</code>), attendance, fee tracking, aur institute completion certificate verification ke liye use hoga. Humara certificate private institute completion certificate hai (government degree nahi). <a href="privacy-policy.html">Privacy Policy</a> &bull; <a href="terms.html">Terms &amp; Refund Policy</a>.
+        </div>
+
+        <label class="consent-check">
+          <input type="checkbox" id="admConsent" required />
+          <span>Main (ya under-18 hone par mera Parent/Guardian) confirm karta/karti hoon ki sabhi details sahi hain aur main Privacy Policy &amp; Terms ke anusaar admission data process karne ki sahmati deta/deti hoon.</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-full" id="admSubmitBtn">Submit Admission Application &rarr;</button>
+        <p class="form-feedback" id="admFeedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Code &amp; Data Academy. All Rights Reserved.</p>
+      <p><a href="privacy-policy.html">Privacy Policy</a> &bull; <a href="terms.html">Terms &amp; Refund Policy</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>
